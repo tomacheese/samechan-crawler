@@ -1,3 +1,5 @@
+FROM ghcr.io/pnpm/pnpm:12.24.0 AS pnpm
+
 FROM node:26-slim AS runner
 
 ENV PNPM_HOME="/pnpm"
@@ -6,9 +8,10 @@ ENV PATH="$PNPM_HOME/bin:$PATH"
 RUN apt-get update && \
   apt-get install -y --no-install-recommends tzdata ca-certificates && \
   apt-get clean && \
-  rm -rf /var/lib/apt/lists/* && \
-  npm install -g corepack@latest && \
-  corepack enable
+  rm -rf /var/lib/apt/lists/*
+
+COPY --from=pnpm /opt/pnpm /opt/pnpm
+RUN ln -s /opt/pnpm/pnpm /usr/local/bin/pnpm
 
 ENV TZ=Asia/Tokyo
 
