@@ -2,16 +2,22 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { Scraper } from '@the-convocation/twitter-scraper'
 import { cycleTLSExit } from '@the-convocation/twitter-scraper/cycletls'
-import initCycleTLS, { CycleTLSClient } from 'cycletls'
+import cycleTLSModule, { CycleTLSClient } from 'cycletls'
 import { Headers } from 'headers-polyfill'
 import { TwitterOpenApi } from 'twitter-openapi-typescript'
-import { Notified } from './notified'
-import { SamechanCrawlerConfiguration } from './config'
+import { Notified } from './notified.js'
+import { SamechanCrawlerConfiguration } from './config.js'
 import { Discord, Logger } from '@book000/node-utils'
 
 // --- CycleTLS インスタンス管理 ---
 // Promise ベースのシングルトンパターンで並行初期化を防止
 let cycleTLSInstancePromise: Promise<CycleTLSClient> | null = null
+
+/**
+ * cycletls は CommonJS で、型定義上の default export は Node の ESM では `.default` 経由になる。
+ * 実体も `module.exports.default` を持つため、実行時も同じ関数を指す。
+ */
+const initCycleTLS = cycleTLSModule.default
 
 /**
  * CycleTLS インスタンスを取得する

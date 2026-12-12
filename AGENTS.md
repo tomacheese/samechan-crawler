@@ -19,8 +19,9 @@ Twitter アカウント「SameGauu」(`TARGET_TWITTER_USERNAME` で変更可) �
 
 ```bash
 pnpm install   # 依存関係のインストール
-pnpm start     # 実行
-pnpm dev       # ウォッチモードで実行
+pnpm build     # TypeScript を dist/ にコンパイル
+pnpm start     # ビルド済みの dist/main.js を実行
+pnpm dev       # tsx で TypeScript を直接実行し、ウォッチモードで実行
 pnpm lint      # prettier / eslint / tsc
 pnpm fix       # prettier / eslint の自動修正
 pnpm package   # clean + tsc + ncc によるパッケージング
