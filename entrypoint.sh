@@ -2,7 +2,7 @@
 
 while :
 do
-  pnpm start
+  node dist/main.js
 
   # 再起動前に 10 分待機する
   echo "Waiting 10 minutes before restarting..."

@@ -80,10 +80,13 @@ Cookie キャッシュの保存時には、保存先ディレクトリの権限�
 ## 使用方法
 
 ```bash
-# 実行
+# ビルド（TypeScript を dist/ にコンパイル）
+pnpm build
+
+# 実行（ビルド済みの dist/main.js を node で実行）
 pnpm start
 
-# 開発モード（ファイル変更を監視）
+# 開発モード（tsx で TypeScript を直接実行し、ファイル変更を監視）
 pnpm dev
 ```
 
@@ -94,6 +97,8 @@ pnpm dev
 ```bash
 docker compose up -d
 ```
+
+イメージはビルドステージで TypeScript をコンパイルし、実行ステージでは本番依存と `dist/` のみを持って `node dist/main.js` を実行します。Dockerfile の pnpm の版は `package.json` の `packageManager` と同じ版に揃えます。
 
 `./data` がコンテナの `/data` にマウントされます。`entrypoint.sh` が実行後 10 分待機して再実行を繰り返すため、定期実行されます。
 
