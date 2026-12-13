@@ -23,7 +23,8 @@
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
     "experimentalDecorators": true,
-    "newLine": "LF"
+    "newLine": "LF",
+    "paths": { "#/*": ["./src/*"] }
   },
   "include": ["src/**/*"]
 }

@@ -5,8 +5,8 @@ import { cycleTLSExit } from '@the-convocation/twitter-scraper/cycletls'
 import cycleTLSModule, { CycleTLSClient } from 'cycletls'
 import { Headers } from 'headers-polyfill'
 import { TwitterOpenApi } from 'twitter-openapi-typescript'
-import { Notified } from './notified.js'
-import { SamechanCrawlerConfiguration } from './config.js'
+import { Notified } from '#/notified'
+import { SamechanCrawlerConfiguration } from '#/config'
 import { Discord, Logger } from '@book000/node-utils'
 
 // --- CycleTLS インスタンス管理 ---
