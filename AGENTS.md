@@ -19,19 +19,23 @@ Twitter アカウント「SameGauu」(`TARGET_TWITTER_USERNAME` で変更可) �
 
 ```bash
 pnpm install   # 依存関係のインストール
-pnpm build     # TypeScript を dist/ にコンパイル
+pnpm build     # TypeScript を dist/ にコンパイル (tsconfig.build.json)
 pnpm start     # ビルド済みの dist/main.js を実行
 pnpm dev       # tsx で TypeScript を直接実行し、ウォッチモードで実行
+pnpm test      # vitest でテストを実行し、カバレッジを計測
 pnpm lint      # prettier / eslint / tsc
 pnpm fix       # prettier / eslint の自動修正
 pnpm package   # clean + tsc + ncc によるパッケージング
 ```
 
-自動テストは未導入。
+テストは `test/*.test.ts` に置き、実際のネットワークや認証情報を使わない。カバレッジのしきい値は `vitest.config.mts` で定義し、`src/main.ts` は計測対象外。CI の Node CI は `pnpm test` を実行し、これは必須チェックである。`tsconfig.json` は型チェック専用 (`src` と `test`) で、ビルドには `tsconfig.build.json` を使う。
 
 ## 構成
 
-- `src/main.ts`: エントリーポイント。Cookie 取得 (キャッシュ / ログイン)、ツイート取得、Discord 通知。
+- `src/main.ts`: エントリーポイント。各モジュールの配線のみを行う。
+- `src/auth.ts`: Cookie キャッシュ、リトライ、認証エラーからの復旧、ログイン。
+- `src/fetch.ts`: CycleTLS による fetch、プロキシ、HTTP ヘッダー。
+- `src/notify.ts`: Discord メッセージの組み立てと通知。
 - `src/config.ts`: `ConfigFramework` を継承した設定クラスとバリデーション。
 - `src/notified.ts`: 通知済みツイート ID の保存と判定 (`data/notified.json`)。
 
