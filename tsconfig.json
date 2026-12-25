@@ -5,13 +5,12 @@
     "moduleResolution": "NodeNext",
     "lib": ["ESNext", "esnext.AsyncIterable", "DOM"],
     "outDir": "./dist",
-    "rootDir": "./src",
-    "tsBuildInfoFile": "./dist/.tsbuildinfo",
+    "rootDir": ".",
+    "noEmit": true,
     "removeComments": true,
     "esModuleInterop": true,
     "allowJs": true,
     "checkJs": true,
-    "incremental": true,
     "sourceMap": true,
     "declaration": true,
     "declarationMap": true,
@@ -24,7 +23,7 @@
     "noFallthroughCasesInSwitch": true,
     "experimentalDecorators": true,
     "newLine": "LF",
-    "paths": { "#/*": ["./src/*"] }
+    "paths": { "#/*": ["./src/*.js"] }
   },
-  "include": ["src/**/*"]
+  "include": ["src/**/*", "test/**/*", "vitest.config.mts"]
 }
